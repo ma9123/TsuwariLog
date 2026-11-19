@@ -220,9 +220,7 @@ struct SettingsView: View {
                     .foregroundStyle(Color.textSecondary)
             }
 
-            // TODO: リリース時に実際のURLを設定
-            /*
-            Link(destination: URL(string: "https://example.com/privacy")!) {
+            Link(destination: URL(string: "https://ma9123.github.io/TsuwariLog/privacy-policy")!) {
                 HStack {
                     Label("プライバシーポリシー", systemImage: "hand.raised")
                         .foregroundStyle(Color.textPrimary)
@@ -232,20 +230,11 @@ struct SettingsView: View {
                         .foregroundStyle(Color.textTertiary)
                 }
             }
-
-            Link(destination: URL(string: "https://example.com/terms")!) {
-                HStack {
-                    Label("利用規約", systemImage: "doc.text")
-                        .foregroundStyle(Color.textPrimary)
-                    Spacer()
-                    Image(systemName: "arrow.up.right")
-                        .font(.system(size: 12))
-                        .foregroundStyle(Color.textTertiary)
-                }
-            }
-            */
         } header: {
             Text("アプリ情報")
+        } footer: {
+            // 医療免責（App Store審査ガイドライン 1.4.1 対応）
+            Text("本アプリは体調を記録するためのものであり、医学的な診断や治療の代わりになるものではありません。体調に不安がある場合は、医師や助産師にご相談ください。")
         }
     }
 

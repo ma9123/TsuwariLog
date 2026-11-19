@@ -146,9 +146,13 @@ TsuwariLog/
 
 ## リリース前TODO
 
-- [ ] アプリアイコン設定
-- [ ] Bundle Identifier設定
-- [ ] プライバシーポリシー/利用規約URL設定（SettingsView.swiftのコメント解除）
+- [x] アプリアイコン設定
+- [x] Bundle Identifier設定（com.mito.tsuwarilog）
+- [x] プライバシーポリシーURL設定（https://ma9123.github.io/TsuwariLog/privacy-policy、利用規約はなし）
+- [x] プライバシーマニフェスト（PrivacyInfo.xcprivacy、UserDefaults: CA92.1）
+- [x] 暗号化申告（ITSAppUsesNonExemptEncryption = NO）
+- [x] 設定画面に医療免責文を表示
+- [ ] App Store Connect登録・スクリーンショット・審査提出
 
 ## コーディング規約
 
