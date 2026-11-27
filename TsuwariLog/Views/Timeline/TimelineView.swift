@@ -140,7 +140,9 @@ struct TimelineView: View {
             CalendarView { selectedDate in
                 scrollToDate = selectedDate
             }
-            .presentationDetents([.large])
+            // 6週分のカレンダーが収まる高さ。引っ張れば全画面にも広げられる
+            .presentationDetents([.height(550), .large])
+            .presentationDragIndicator(.visible)
         }
     }
 }

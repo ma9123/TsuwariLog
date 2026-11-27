@@ -57,7 +57,7 @@ struct EntryHeader: View {
         .padding(.bottom, Design.paddingS)
         .sheet(isPresented: $showDatePicker) {
             DateTimePickerSheet(date: $date)
-                .presentationDetents([.medium])
+                .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
         }
     }
@@ -70,8 +70,8 @@ struct DateTimePickerSheet: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: Design.paddingL) {
-                // 日付と時刻選択
+            ScrollView {
+                // 日付と時刻選択（カレンダー下部の時刻行が隠れないようスクロール可能にする）
                 DatePicker(
                     "日付と時刻",
                     selection: $date,
@@ -80,10 +80,8 @@ struct DateTimePickerSheet: View {
                 .datePickerStyle(.graphical)
                 .environment(\.locale, Locale(identifier: "ja_JP"))
                 .padding(.horizontal, Design.paddingM)
-
-                Spacer()
+                .padding(.top, Design.paddingL)
             }
-            .padding(.top, Design.paddingL)
             .background(Color.cardBackground)
             .navigationTitle("日付と時刻を選択")
             .navigationBarTitleDisplayMode(.inline)
