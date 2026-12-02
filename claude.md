@@ -152,7 +152,7 @@ TsuwariLog/
 - [x] プライバシーマニフェスト（PrivacyInfo.xcprivacy、UserDefaults: CA92.1）
 - [x] 暗号化申告（ITSAppUsesNonExemptEncryption = NO）
 - [x] 設定画面に医療免責文を表示
-- [ ] App Store Connect登録・スクリーンショット・審査提出
+- [x] App Store Connect登録・スクリーンショット・審査提出（v1.0 ビルド2で提出済み）
 
 ## コーディング規約
 
