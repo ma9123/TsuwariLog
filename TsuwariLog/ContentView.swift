@@ -2,8 +2,25 @@ import SwiftUI
 import SwiftData
 
 struct ContentView: View {
+    @State private var showSplash = true
+
     var body: some View {
-        TimelineView()
+        ZStack {
+            TimelineView()
+
+            if showSplash {
+                SplashView()
+                    .transition(.opacity)
+                    .zIndex(1)
+            }
+        }
+        .task {
+            // スプラッシュを少し見せてから、ふわっとタイムラインに切り替える
+            try? await Task.sleep(for: .seconds(1.0))
+            withAnimation(.easeOut(duration: 0.4)) {
+                showSplash = false
+            }
+        }
     }
 }
 
@@ -13,5 +30,3 @@ struct ContentView: View {
     return ContentView()
         .modelContainer(container)
 }
-
-
