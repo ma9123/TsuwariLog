@@ -5,6 +5,7 @@ import SwiftData
 struct TimelineView: View {
     @Query(sort: \LogEntry.timestamp, order: .reverse) private var entries: [LogEntry]
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.isStorageUnavailable) private var isStorageUnavailable
     @State private var showCategorySheet = false
     @State private var selectedCategory: RecordCategory?
     @State private var entryToEdit: LogEntry?
@@ -34,6 +35,11 @@ struct TimelineView: View {
             VStack(spacing: 0) {
                 // ヘッダー
                 TimelineHeader(showStatistics: $showStatistics, showSettings: $showSettings, showCalendar: $showCalendar)
+
+                // データを保存できない状態の警告
+                if isStorageUnavailable {
+                    StorageWarningBanner()
+                }
 
                 // 妊娠週数バナー
                 PregnancyWeekBanner()
